@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baca — NovelWeb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=5">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('nv:settings')||'{}');if(s.theme)document.documentElement.dataset.theme=s.theme;var r=document.documentElement.style;if(s.fontSize)r.setProperty('--reader-font-size',s.fontSize+'px');if(s.lineHeight)r.setProperty('--reader-line-height',s.lineHeight);if(s.font)r.setProperty('--reader-font',s.font);}catch(e){}})();</script>
+</head>
+<body class="reader-body">
+
+<div id="readProgress" class="read-progress"></div>
+
+<header class="reader-topbar">
+  <a id="backLink" class="iconbtn" href="/" title="Kembali">←</a>
+  <div class="reader-title">
+    <a id="rNovelLink" href="#" class="rNovel"></a>
+    <div id="rChapter" class="rChapter"></div>
+  </div>
+  <button id="settingsBtn" class="iconbtn" title="Pengaturan">⚙</button>
+</header>
+
+<article id="chapterContent" class="chapter-content">
+  <div class="loading">Memuat chapter...</div>
+</article>
+
+<nav class="reader-nav">
+  <button id="prevBtn">‹ Prev</button>
+  <a id="tocLink" href="#" class="btn">📑 Daftar</a>
+  <button id="nextBtn">Next ›</button>
+</nav>
+
+<aside id="settingsPanel" class="settings-panel" hidden>
+  <div class="settings-head">
+    <h3>Pengaturan</h3>
+    <button id="closeSettings" class="iconbtn">✕</button>
+  </div>
+  <div class="setting">
+    <label>Tema</label>
+    <div class="seg" id="themeSeg">
+      <button data-v="light">☀ Light</button>
+      <button data-v="sepia">📜 Sepia</button>
+      <button data-v="dark">🌙 Dark</button>
+    </div>
+  </div>
+  <div class="setting">
+    <label>Font</label>
+    <select id="fontSel">
+      <option value="'Lora', Georgia, serif">Lora (Serif)</option>
+      <option value="'Fraunces', Georgia, serif">Fraunces (Display)</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Inter', sans-serif">Inter (Sans)</option>
+      <option value="-apple-system, system-ui, sans-serif">System Sans</option>
+      <option value="'Courier New', monospace">Mono</option>
+    </select>
+  </div>
+  <div class="setting">
+    <label>Ukuran Font · <span id="fsVal">19</span>px</label>
+    <input id="fontSizeRange" type="range" min="14" max="28" step="1" value="19">
+  </div>
+  <div class="setting">
+    <label>Tinggi Baris · <span id="lhVal">1.7</span></label>
+    <input id="lineHeightRange" type="range" min="1.3" max="2.2" step="0.1" value="1.7">
+  </div>
+</aside>
+<div id="panelBackdrop" class="backdrop" hidden></div>
+
+<script src="/js/storage.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/read.js"></script>
+</body>
+</html>

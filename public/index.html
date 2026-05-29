@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovelWeb — Cozy Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=5">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('nv:settings')||'{}');if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(e){}})();</script>
+</head>
+<body>
+<header class="topbar">
+  <button id="menuBtn" class="iconbtn menu-toggle" title="Menu" aria-label="Buka menu genre">☰</button>
+  <a class="brand" href="/"><span class="logo">📖</span> NovelWeb</a>
+  <form id="searchForm" class="search">
+    <input id="searchInput" type="search" placeholder="Cari judul novel..." autocomplete="off">
+  </form>
+  <nav class="navlinks">
+    <a href="/library.html" class="nav-lib"><span class="lbl-full">📚 Library</span><span class="lbl-icon">📚</span></a>
+    <button id="themeBtn" class="iconbtn" title="Ganti tema">🌓</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <h3>Genre</h3>
+      <button id="closeSidebar" class="iconbtn sidebar-close" aria-label="Tutup">✕</button>
+    </div>
+    <ul id="genreList" class="genres"></ul>
+  </aside>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+  <section class="content">
+    <div id="hero" class="hero"></div>
+
+    <div class="section-head">
+      <h2 id="listTitle">Hot Novel</h2>
+      <span class="sub" id="listSub"></span>
+    </div>
+
+    <div class="tabs" id="sortTabs">
+      <button data-sort="hot" class="active">🔥 Hot</button>
+      <button data-sort="latest">🆕 Latest</button>
+      <button data-sort="completed">✓ Completed</button>
+      <button data-sort="popular">⭐ Popular</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div class="pager">
+      <button id="prevPage">‹ Prev</button>
+      <span id="pageInfo">Page 1</span>
+      <button id="nextPage">Next ›</button>
+    </div>
+  </section>
+</main>
+
+<script src="/js/storage.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>
