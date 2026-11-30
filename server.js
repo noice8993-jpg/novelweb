@@ -25,6 +25,9 @@ const TTL = {
   list: 10 * 60 * 1000,
   novel: 60 * 60 * 1000,
   chapter: 24 * 60 * 60 * 1000,
+  desu_list: 10 * 60 * 1000,
+  desu_detail: 30 * 60 * 1000,
+  desu_chapter: 2 * 60 * 60 * 1000,
 };
 
 // ── Persistent cache ──────────────────────────────────────
@@ -350,12 +353,18 @@ app.get('/api/18plus', async (req, res) => {
       if (v) params.set(k, v);
     }
     const sort = (req.query.sort || '').trim();
+    const key = `desu_list:${params}:${sort}`;
+    const cached = cacheGet(key, 'desu_list');
+    if (cached) return res.json(cached);
     let items = await desuGet(`manga?${params}`);
     if (sort === 'popular') items = [...items].sort((a, b) => (b.views || 0) - (a.views || 0));
     else if (sort === 'rating') items = [...items].sort((a, b) => (b.rating || 0) - (a.rating || 0));
     const hasNext = items.length >= limit;
-    res.json({ items: items.map(mapItem), hasNext });
-  } catch (e) { res.status(e.status || 500).json({ error: e.message }); }
+    res.json(cacheSet(key, 'desu_list', { items: items.map(mapItem), hasNext }));
+  } catch (e) {
+    const status = e.status || 500;
+    res.status(status).json({ error: e.message, retry: status >= 500 });
+  }
 });
 
 app.get('/api/18plus/:slug', async (req, res) => {
