@@ -13,6 +13,7 @@
 
   if (!chId) {
     const cover = n.cover ? `/api/18plus-img?u=${encodeURIComponent(n.cover)}` : '';
+    const firstCh = (n.chapters && n.chapters[0]) ? n.chapters[0].id : null;
     root.innerHTML = `
       <div class="novel-head fade-in">
         <img class="cover" src="${cover}" alt="" onerror="this.style.visibility='hidden'">
@@ -23,7 +24,9 @@
           ${n.rating ? `<div class="meta"><b>Rating</b> ⭐ ${n.rating}</div>` : ''}
           ${n.genres && n.genres.length ? `<div class="meta"><b>Genre</b> ${n.genres.map(g => escapeHtml(g.name)).join(' · ')}</div>` : ''}
           <span class="badge18">18+ Konten Dewasa</span>
-          <div class="actions"><a class="btn gold" href="#chapterList">📖 Mulai Baca</a></div>
+          <div class="actions">${firstCh
+            ? `<a class="btn gold" href="/adultread.html?slug=${encodeURIComponent(slug)}&ch=${encodeURIComponent(firstCh)}">📖 Mulai Baca</a>`
+            : ''}</div>
         </div>
       </div>
       <div class="chapter-list fade-in">
