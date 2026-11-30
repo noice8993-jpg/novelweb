@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18+ Manga — NovelWeb</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=5">
+<link rel="stylesheet" href="/css/adult.css?v=1">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('nv:settings')||'{}');if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(e){}})();</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">📖 NovelWeb</a>
+  <span class="badge18">18+</span>
+  <nav class="navlinks">
+    <a href="/library.html">📚 Library</a>
+    <button id="themeBtn" class="iconbtn">🌓</button>
+  </nav>
+</header>
+
+<div id="ageGate" class="gate hidden">
+  <div class="gate-card">
+    <div class="gate-emoji">🔞</div>
+    <h2>Konten Dewasa (18+)</h2>
+    <p>Area ini berisi manga & doujinshi dewasa. Pastikan kamu sudah <b>18 tahun atau lebih</b> dan setuju untuk melanjutkan.</p>
+    <div class="gate-actions">
+      <button id="gateYes" class="btn gold">Saya 18+ — Masuk</button>
+      <a href="/" class="btn ghost">Kembali</a>
+    </div>
+  </div>
+</div>
+
+<main class="layout" id="mainContent" hidden>
+  <section class="content">
+    <div class="section-head">
+      <h2 id="listTitle">18+ Doujinshi & Manga</h2>
+      <span class="sub" id="listSub"></span>
+    </div>
+
+    <div class="tabs" id="typeTabs">
+      <button data-type="" class="active">✨ Semua</button>
+      <button data-type="doujinshi">📗 Doujinshi</button>
+      <button data-type="manhwa">🇰🇷 Manhwa</button>
+      <button data-type="manga">🇯🇵 Manga</button>
+    </div>
+
+    <form id="adultSearchForm" class="search adult-search">
+      <input id="adultSearchInput" type="search" placeholder="Cari judul 18+..." autocomplete="off">
+    </form>
+
+    <div id="grid" class="grid"></div>
+    <div class="pager">
+      <button id="prevPage">‹ Prev</button>
+      <span id="pageInfo">Halaman 1</span>
+      <button id="nextPage">Next ›</button>
+    </div>
+  </section>
+</main>
+
+<script src="/js/storage.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/adult.js"></script>
+</body>
+</html>

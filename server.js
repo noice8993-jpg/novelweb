@@ -336,6 +336,94 @@ app.get('/api/cover/:url', async (req, res) => {
   }
 });
 
+// ── 18+ / Doujindesu ──────────────────────────────────────
+const { desuGet, mapItem } = require('./lib/doujindesu');
+const DESU_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+app.get('/api/18plus', async (req, res) => {
+  try {
+    const offset = Math.max(0, parseInt(req.query.offset) || 0);
+    const limit = Math.min(40, parseInt(req.query.limit) || 20);
+    const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
+    for (const k of ['search', 'type', 'status', 'genre']) {
+      const v = (req.query[k] || '').trim();
+      if (v) params.set(k, v);
+    }
+    const sort = (req.query.sort || '').trim();
+    let items = await desuGet(`manga?${params}`);
+    if (sort === 'popular') items = [...items].sort((a, b) => (b.views || 0) - (a.views || 0));
+    else if (sort === 'rating') items = [...items].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    const hasNext = items.length >= limit;
+    res.json({ items: items.map(mapItem), hasNext });
+  } catch (e) { res.status(e.status || 500).json({ error: e.message }); }
+});
+
+app.get('/api/18plus/:slug', async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const key = `desu:${slug}`;
+    const cached = cacheGet(key, 'desu_detail');
+    if (cached) return res.json(cached);
+    const d = await desuGet(`manga/${encodeURIComponent(slug)}`);
+    const out = {
+      slug: d.slug,
+      title: d.title,
+      cover: d.cover_url,
+      banner: d.banner_url || null,
+      alt: d.alt_titles || null,
+      status: d.status,
+      type: d.type,
+      rating: d.rating,
+      views: d.views,
+      genres: (d.manga_genres || []).map(g => ({ slug: g.genres.slug, name: g.genres.name })),
+      chapters: (d.chapters || []).map(c => ({ id: c.id, number: c.chapter_number, title: c.title ? c.title : ('Ch. ' + c.chapter_number) })),
+    };
+    res.json(cacheSet(key, 'desu_detail', out));
+  } catch (e) { res.status(e.status || 500).json({ error: e.message }); }
+});
+
+app.get('/api/18plus-chapter/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const key = `desu_ch:${id}`;
+    const cached = cacheGet(key, 'desu_chapter');
+    if (cached) return res.json(cached);
+    const d = await desuGet(`chapters/${encodeURIComponent(id)}`);
+    const out = {
+      id: d.id,
+      number: d.chapter_number,
+      title: d.title,
+      mangaTitle: d.manga_title,
+      mangaSlug: d.manga_slug,
+      images: d.content_urls || [],
+      next: d.next_id,
+      prev: d.prev_id,
+      download: d.download_link || null,
+    };
+    res.json(cacheSet(key, 'desu_chapter', out));
+  } catch (e) { res.status(e.status || 500).json({ error: e.message }); }
+});
+
+// Image proxy for amz-ch.desu.pics (requires Referer) + pic.desu.xxx covers
+app.get('/api/18plus-img', async (req, res) => {
+  try {
+    const imgUrl = (req.query.u || '').toString();
+    if (!/^https:\/\/(amz-ch\.desu\.pics|pic\.desu\.xxx)\//.test(imgUrl)) {
+      return res.status(400).json({ error: 'invalid domain' });
+    }
+    const r = await axios.get(imgUrl, {
+      headers: { 'User-Agent': DESU_UA, Referer: 'https://doujin.desu.xxx/' },
+      responseType: 'arraybuffer',
+      timeout: 20000,
+    });
+    res.set('Content-Type', r.headers['content-type'] || 'image/webp');
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.send(r.data);
+  } catch {
+    res.status(404).send('');
+  }
+});
+
 app.get('/api/health', (req, res) => res.json({ ok: true, cacheSize: cache.size }));
 
 app.listen(PORT, () => console.log(`novelweb on http://localhost:${PORT}`));

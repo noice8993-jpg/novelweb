@@ -14,4 +14,13 @@ const API = {
   genres() { return this.get('/api/genres'); },
   novel(slug) { return this.get(`/api/novel/${encodeURIComponent(slug)}`); },
   chapter(slug, ch) { return this.get(`/api/novel/${encodeURIComponent(slug)}/${encodeURIComponent(ch)}`); },
+  adultList(offset = 0, opts = {}) {
+    const p = new URLSearchParams({ offset });
+    for (const k of ['search', 'type', 'status', 'genre', 'sort']) {
+      if (opts[k]) p.set(k, opts[k]);
+    }
+    return this.get('/api/18plus?' + p.toString());
+  },
+  adultNovel(slug) { return this.get(`/api/18plus/${encodeURIComponent(slug)}`); },
+  adultChapter(id) { return this.get(`/api/18plus-chapter/${encodeURIComponent(id)}`); },
 };

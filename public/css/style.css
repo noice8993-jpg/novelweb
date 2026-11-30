@@ -732,6 +732,8 @@ a:hover { color: var(--accent-soft); }
 .sidebar-close, .menu-toggle { display: none; }
 .sidebar-backdrop { display: none; }
 .nav-lib .lbl-icon { display: none; }
+.nav-18 { color: #e53935; font-weight: 700; }
+@media (max-width: 900px) { .nav-18 .lbl-full { display: none; } }
 
 /* ─── Mobile / tablet (≤ 900px) ───────────────────────── */
 @media (max-width: 900px) {
