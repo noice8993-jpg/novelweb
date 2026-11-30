@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovelWeb — Cozy Reading</title>
+<title>Doujindesu — NovelWeb</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v=5">
@@ -11,48 +12,34 @@
 </head>
 <body>
 <header class="topbar">
-  <button id="menuBtn" class="iconbtn menu-toggle" title="Menu" aria-label="Buka menu genre">☰</button>
-  <a class="brand" href="/"><span class="logo">📖</span> NovelWeb</a>
+  <a class="brand" href="/">🔞 Doujindesu</a>
   <form id="searchForm" class="search">
-    <input id="searchInput" type="search" placeholder="Cari judul novel..." autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Cari judul 18+..." autocomplete="off">
   </form>
   <nav class="navlinks">
     <a href="/library.html" class="nav-lib"><span class="lbl-full">📚 Library</span><span class="lbl-icon">📚</span></a>
-    <a href="/?sort=adult" id="navAdult" class="nav-18">🔞<span class="lbl-full"> 18+</span></a>
     <button id="themeBtn" class="iconbtn" title="Ganti tema">🌓</button>
   </nav>
 </header>
 
 <main class="layout">
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-head">
-      <h3>Genre</h3>
-      <button id="closeSidebar" class="iconbtn sidebar-close" aria-label="Tutup">✕</button>
-    </div>
-    <ul id="genreList" class="genres"></ul>
-  </aside>
-  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
-
   <section class="content">
-    <div id="hero" class="hero"></div>
-
     <div class="section-head">
-      <h2 id="listTitle">Hot Novel</h2>
-      <span class="sub" id="listSub"></span>
+      <h2 id="listTitle">🔞 Doujindesu</h2>
+      <span class="sub" id="listSub">Konten dewasa · 18+</span>
     </div>
 
-    <div class="tabs" id="sortTabs">
-      <button data-sort="hot" class="active">🔥 Hot</button>
-      <button data-sort="latest">🆕 Latest</button>
-      <button data-sort="completed">✓ Completed</button>
-      <button data-sort="popular">⭐ Popular</button>
-      <button data-testid="adult-tab" data-sort="adult" class="tab-adult">🔞 18+</button>
+    <div class="tabs" id="typeTabs">
+      <button data-type="" class="active">✨ Semua</button>
+      <button data-type="doujinshi">📗 Doujinshi</button>
+      <button data-type="manhwa">🇰🇷 Manhwa</button>
+      <button data-type="manga">🇯🇵 Manga</button>
     </div>
 
     <div id="grid" class="grid"></div>
     <div class="pager">
       <button id="prevPage">‹ Prev</button>
-      <span id="pageInfo">Page 1</span>
+      <span id="pageInfo">Halaman 1</span>
       <button id="nextPage">Next ›</button>
     </div>
   </section>
