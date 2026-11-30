@@ -1,5 +1,6 @@
 (() => {
-  const state = { mode: 'sort', sort: 'hot', genre: null, q: null, page: 1 };
+  const PAGE_SIZE = 20;
+  const state = { mode: 'sort', sort: 'hot', genre: null, q: null, page: 1, adultType: '' };
   const grid = document.getElementById('grid');
   const tabs = document.getElementById('sortTabs');
   const title = document.getElementById('listTitle');
@@ -20,18 +21,27 @@
     setActiveSortTab();
     let data;
     try {
-      if (state.mode === 'search') { title.textContent = `Hasil pencarian`; sub.textContent = `"${state.q}"`; data = await API.search(state.q, state.page); }
-      else if (state.mode === 'genre') { title.textContent = `Genre`; sub.textContent = state.genre.replace(/-/g, ' '); data = await API.genre(state.genre, state.page); }
-      else {
-        const labels = { hot: ['Hot Novel', 'Yang sedang populer minggu ini'], latest: ['Latest', 'Update terbaru'], completed: ['Completed', 'Sudah tamat'], popular: ['Popular', 'Paling banyak dibaca'] };
-        title.textContent = labels[state.sort][0]; sub.textContent = labels[state.sort][1];
-        data = await API.list(state.sort, state.page);
+      if (state.mode === 'sort' && state.sort === 'adult') {
+        title.textContent = '🔞 18+ Doujinshi & Manga'; sub.textContent = 'Konten dewasa';
+        const offset = (state.page - 1) * PAGE_SIZE;
+        data = await API.adultList(offset, { type: state.adultType || '', search: state.q || '' });
+        document.getElementById('hero').style.display = 'none';
+      } else {
+        document.getElementById('hero').style.display = '';
+        if (state.mode === 'search') { title.textContent = `Hasil pencarian`; sub.textContent = `"${state.q}"`; data = await API.search(state.q, state.page); }
+        else if (state.mode === 'genre') { title.textContent = `Genre`; sub.textContent = state.genre.replace(/-/g, ' '); data = await API.genre(state.genre, state.page); }
+        else {
+          const labels = { hot: ['Hot Novel', 'Yang sedang populer minggu ini'], latest: ['Latest', 'Update terbaru'], completed: ['Completed', 'Sudah tamat'], popular: ['Popular', 'Paling banyak dibaca'] };
+          title.textContent = labels[state.sort][0]; sub.textContent = labels[state.sort][1];
+          data = await API.list(state.sort, state.page);
+        }
       }
     } catch (e) {
       grid.innerHTML = `<div class="error">${e.message}</div>`;
       return;
     }
     if (!data.items.length) grid.innerHTML = '<div class="loading">Tidak ada hasil ditemukan.</div>';
+    else if (state.mode === 'sort' && state.sort === 'adult') grid.innerHTML = data.items.map(UI.adultCard).join('');
     else grid.innerHTML = data.items.map(n => UI.card(n)).join('');
     pageInfo.textContent = `Halaman ${state.page}`;
     prevBtn.disabled = state.page <= 1;
@@ -41,7 +51,8 @@
   tabs.addEventListener('click', e => {
     const btn = e.target.closest('button[data-sort]');
     if (!btn) return;
-    state.mode = 'sort'; state.sort = btn.dataset.sort; state.page = 1;
+    state.mode = 'sort'; state.sort = btn.dataset.sort; state.page = 1; state.q = null;
+    document.getElementById('searchInput').value = '';
     setActiveGenre(null);
     load();
   });
@@ -52,10 +63,25 @@
     e.preventDefault();
     const q = document.getElementById('searchInput').value.trim();
     if (!q) return;
-    state.mode = 'search'; state.q = q; state.page = 1;
-    setActiveGenre(null);
-    load();
+    state.q = q; state.page = 1;
+    if (state.mode === 'sort' && state.sort === 'adult') {
+      state.mode = 'sort'; // keep adult tab active, search within 18+
+      load();
+    } else {
+      state.mode = 'search';
+      setActiveGenre(null);
+      load();
+    }
   });
+
+  // deep-link /?sort=adult
+  const urlSort = new URLSearchParams(location.search).get('sort');
+  if (urlSort === 'adult') {
+    state.sort = 'adult'; state.page = 1;
+  }
+  if (urlSort && ['hot', 'latest', 'completed', 'popular', 'adult'].includes(urlSort)) {
+    state.sort = urlSort;
+  }
 
   // genres
   API.genres().then(list => {

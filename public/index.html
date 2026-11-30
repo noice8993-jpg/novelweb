@@ -18,7 +18,7 @@
   </form>
   <nav class="navlinks">
     <a href="/library.html" class="nav-lib"><span class="lbl-full">📚 Library</span><span class="lbl-icon">📚</span></a>
-    <a href="/adult.html" class="nav-18">🔞<span class="lbl-full"> 18+</span></a>
+    <a href="/?sort=adult" id="navAdult" class="nav-18">🔞<span class="lbl-full"> 18+</span></a>
     <button id="themeBtn" class="iconbtn" title="Ganti tema">🌓</button>
   </nav>
 </header>
@@ -46,6 +46,7 @@
       <button data-sort="latest">🆕 Latest</button>
       <button data-sort="completed">✓ Completed</button>
       <button data-sort="popular">⭐ Popular</button>
+      <button data-testid="adult-tab" data-sort="adult" class="tab-adult">🔞 18+</button>
     </div>
 
     <div id="grid" class="grid"></div>
