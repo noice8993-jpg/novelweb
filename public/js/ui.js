@@ -13,6 +13,25 @@ const UI = {
     const btn = document.getElementById('themeBtn');
     if (btn) btn.addEventListener('click', () => this.cycleTheme());
   },
+  adultCard(manga) {
+    const link = `/adultread.html?slug=${encodeURIComponent(manga.slug)}`;
+    const coverUrl = manga.cover || '';
+    const safeCover = coverUrl.replace(/"/g, '&quot;');
+    const bgStyle = coverUrl ? `style="--cover-bg:url('${safeCover}')"` : '';
+    const sub = [manga.type, manga.rating ? `⭐ ${manga.rating}` : '', '🔒 18+'].filter(Boolean).join(' ');
+    return `<div class="card">
+      <a href="${link}">
+        <div class="cover-wrap" ${bgStyle}>
+          <img class="cover" loading="lazy" src="${safeCover || ''}" alt="${escapeHtml(manga.title)}"
+            onerror="this.classList.add('broken');this.closest('.cover-wrap').style.setProperty('--cover-bg','none')">
+        </div>
+        <div class="cardbody">
+          <div class="ttl">${escapeHtml(manga.title)}</div>
+          <div class="sub">${escapeHtml(sub)}</div>
+        </div>
+      </a>
+    </div>`;
+  },
   card(novel, opts = {}) {
     const link = opts.link || `/novel.html?slug=${encodeURIComponent(novel.slug)}`;
     const sub = opts.sub != null ? opts.sub : (novel.latestChapter || '');
